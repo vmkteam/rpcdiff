@@ -1,0 +1,435 @@
+{
+  "openrpc": "1.2.6",
+  "info": {
+    "title": "Library",
+    "version": "v1"
+  },
+  "servers": [
+    {
+      "name": "main",
+      "url": "https://library.example.com/rpc/"
+    }
+  ],
+  "methods": [
+    {
+      "name": "books.Get",
+      "summary": "Returns a book by its id.",
+      "tags": [
+        {
+          "name": "books"
+        }
+      ],
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Book"
+        }
+      },
+      "errors": [
+        {
+          "code": 404,
+          "message": "book was not found"
+        },
+        {
+          "code": 429,
+          "message": "too many requests"
+        }
+      ]
+    },
+    {
+      "name": "books.List",
+      "summary": "Returns books.",
+      "tags": [
+        {
+          "name": "books"
+        }
+      ],
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "search",
+          "required": false,
+          "schema": {
+            "$ref": "#/components/schemas/BookSearch"
+          }
+        },
+        {
+          "name": "page",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "pageSize",
+          "required": false,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "sort",
+          "required": false,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Book"
+          }
+        }
+      },
+      "errors": [
+        {
+          "code": 400,
+          "message": "bad search"
+        },
+        {
+          "code": 429,
+          "message": "too many requests"
+        }
+      ]
+    },
+    {
+      "name": "books.Add",
+      "summary": "Adds a book.",
+      "tags": [
+        {
+          "name": "books"
+        }
+      ],
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "book",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/BookForm"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Book"
+        }
+      },
+      "errors": [
+        {
+          "code": 400,
+          "message": "bad book"
+        }
+      ]
+    },
+    {
+      "name": "books.Delete",
+      "summary": "Deletes a book.",
+      "tags": [
+        {
+          "name": "books"
+        }
+      ],
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/IntegerResponse"
+      },
+      "errors": [
+        {
+          "code": 404,
+          "message": "book was not found"
+        }
+      ]
+    },
+    {
+      "name": "loans.Create",
+      "summary": "Lends a book.",
+      "tags": [
+        {
+          "name": "loans"
+        }
+      ],
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "bookId",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "days",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        },
+        {
+          "name": "readerId",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Loan"
+        }
+      },
+      "errors": [
+        {
+          "code": 404,
+          "message": "not found"
+        }
+      ]
+    },
+    {
+      "name": "loans.Return",
+      "summary": "Returns a book to the library.",
+      "tags": [
+        {
+          "name": "loans"
+        }
+      ],
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "result": {
+        "$ref": "#/components/contentDescriptors/BooleanResponse"
+      },
+      "errors": [
+        {
+          "code": 404,
+          "message": "not found"
+        }
+      ]
+    },
+    {
+      "name": "readers.Get",
+      "summary": "Returns a reader.",
+      "tags": [
+        {
+          "name": "readers"
+        }
+      ],
+      "paramStructure": "by-name",
+      "params": [
+        {
+          "name": "id",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "result": {
+        "name": "result",
+        "schema": {
+          "$ref": "#/components/schemas/Reader"
+        }
+      },
+      "errors": [
+        {
+          "code": 404,
+          "message": "not found"
+        }
+      ]
+    },
+    {
+      "name": "readers.List",
+      "summary": "Returns readers.",
+      "tags": [
+        {
+          "name": "readers"
+        }
+      ],
+      "paramStructure": "by-name",
+      "params": [],
+      "result": {
+        "name": "result",
+        "schema": {
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/Reader"
+          }
+        }
+      },
+      "errors": []
+    }
+  ],
+  "components": {
+    "schemas": {
+      "Book": {
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "status",
+          "authors",
+          "isbn"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string",
+            "description": "Title in the original language"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "free",
+              "lent",
+              "lost"
+            ]
+          },
+          "authors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Author"
+            }
+          },
+          "isbn": {
+            "type": "string"
+          },
+          "cover": {
+            "type": "string"
+          }
+        }
+      },
+      "Author": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "bio": {
+            "type": "string"
+          }
+        }
+      },
+      "BookSearch": {
+        "type": "object",
+        "required": [
+          "genre"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "genre": {
+            "type": "string"
+          }
+        }
+      },
+      "BookForm": {
+        "type": "object",
+        "required": [
+          "title"
+        ],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "authorIds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Loan": {
+        "type": "object",
+        "required": [
+          "id",
+          "until",
+          "fee"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "until": {
+            "type": "string"
+          },
+          "fee": {
+            "type": "number"
+          }
+        }
+      },
+      "Reader": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "contentDescriptors": {
+      "BooleanResponse": {
+        "name": "BooleanResponse",
+        "schema": {
+          "type": "boolean"
+        }
+      },
+      "IntegerResponse": {
+        "name": "IntegerResponse",
+        "schema": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+}

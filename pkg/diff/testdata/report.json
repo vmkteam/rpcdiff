@@ -1,0 +1,284 @@
+{
+  "level": "breaking",
+  "breaking": 8,
+  "dangerous": 3,
+  "nonBreaking": 15,
+  "changes": [
+    {
+      "level": "breaking",
+      "action": "removed",
+      "object": "method",
+      "method": "books.Archive"
+    },
+    {
+      "level": "breaking",
+      "action": "changed",
+      "object": "result",
+      "method": "books.Delete",
+      "attr": "type",
+      "old": "boolean",
+      "new": "integer"
+    },
+    {
+      "level": "breaking",
+      "action": "changed",
+      "object": "param",
+      "method": "loans.Create",
+      "name": "days",
+      "attr": "required",
+      "old": false,
+      "new": true
+    },
+    {
+      "level": "breaking",
+      "action": "added",
+      "object": "param",
+      "method": "loans.Create",
+      "name": "readerId",
+      "required": true,
+      "new": "integer"
+    },
+    {
+      "level": "breaking",
+      "action": "removed",
+      "object": "field",
+      "model": "Book",
+      "name": "shelf",
+      "required": true,
+      "old": "string",
+      "responses": [
+        "books.Add",
+        "books.Get",
+        "books.List"
+      ]
+    },
+    {
+      "level": "breaking",
+      "action": "changed",
+      "object": "field",
+      "model": "BookForm",
+      "name": "authorIds",
+      "attr": "type",
+      "old": "[]integer",
+      "new": "[]string",
+      "requests": [
+        "books.Add"
+      ]
+    },
+    {
+      "level": "breaking",
+      "action": "added",
+      "object": "field",
+      "model": "BookSearch",
+      "name": "genre",
+      "required": true,
+      "new": "string",
+      "requests": [
+        "books.List"
+      ]
+    },
+    {
+      "level": "breaking",
+      "action": "changed",
+      "object": "field",
+      "model": "Loan",
+      "name": "fee",
+      "attr": "type",
+      "old": "integer",
+      "new": "number",
+      "responses": [
+        "loans.Create"
+      ]
+    },
+    {
+      "level": "dangerous",
+      "action": "changed",
+      "object": "field",
+      "model": "Author",
+      "name": "name",
+      "attr": "required",
+      "old": true,
+      "new": false,
+      "responses": [
+        "books.Add",
+        "books.Get",
+        "books.List"
+      ]
+    },
+    {
+      "level": "dangerous",
+      "action": "changed",
+      "object": "field",
+      "model": "Book",
+      "name": "status",
+      "attr": "enum",
+      "old": [
+        "free",
+        "lent"
+      ],
+      "new": [
+        "free",
+        "lent",
+        "lost"
+      ],
+      "responses": [
+        "books.Add",
+        "books.Get",
+        "books.List"
+      ]
+    },
+    {
+      "level": "dangerous",
+      "action": "removed",
+      "object": "field",
+      "model": "Book",
+      "name": "year",
+      "old": "integer",
+      "responses": [
+        "books.Add",
+        "books.Get",
+        "books.List"
+      ]
+    },
+    {
+      "level": "non-breaking",
+      "action": "changed",
+      "object": "error",
+      "method": "books.Delete",
+      "name": "404",
+      "attr": "message",
+      "old": "not found",
+      "new": "book was not found"
+    },
+    {
+      "level": "non-breaking",
+      "action": "changed",
+      "object": "error",
+      "method": "books.Get",
+      "name": "404",
+      "attr": "message",
+      "old": "not found",
+      "new": "book was not found"
+    },
+    {
+      "level": "non-breaking",
+      "action": "added",
+      "object": "error",
+      "method": "books.Get",
+      "name": "429",
+      "new": "too many requests"
+    },
+    {
+      "level": "non-breaking",
+      "action": "changed",
+      "object": "method",
+      "method": "books.Get",
+      "attr": "summary",
+      "old": "Returns a book.",
+      "new": "Returns a book by its id."
+    },
+    {
+      "level": "non-breaking",
+      "action": "added",
+      "object": "error",
+      "method": "books.List",
+      "name": "429",
+      "new": "too many requests"
+    },
+    {
+      "level": "non-breaking",
+      "action": "added",
+      "object": "param",
+      "method": "books.List",
+      "name": "page",
+      "new": "integer"
+    },
+    {
+      "level": "non-breaking",
+      "action": "added",
+      "object": "param",
+      "method": "books.List",
+      "name": "pageSize",
+      "new": "integer"
+    },
+    {
+      "level": "non-breaking",
+      "action": "added",
+      "object": "param",
+      "method": "books.List",
+      "name": "sort",
+      "new": "string"
+    },
+    {
+      "level": "non-breaking",
+      "action": "added",
+      "object": "method",
+      "method": "readers.Get"
+    },
+    {
+      "level": "non-breaking",
+      "action": "added",
+      "object": "method",
+      "method": "readers.List"
+    },
+    {
+      "level": "non-breaking",
+      "action": "added",
+      "object": "field",
+      "model": "Book",
+      "name": "cover",
+      "new": "string",
+      "responses": [
+        "books.Add",
+        "books.Get",
+        "books.List"
+      ]
+    },
+    {
+      "level": "non-breaking",
+      "action": "added",
+      "object": "field",
+      "model": "Book",
+      "name": "isbn",
+      "required": true,
+      "new": "string",
+      "responses": [
+        "books.Add",
+        "books.Get",
+        "books.List"
+      ]
+    },
+    {
+      "level": "non-breaking",
+      "action": "changed",
+      "object": "field",
+      "model": "Book",
+      "name": "title",
+      "attr": "description",
+      "old": "",
+      "new": "Title in the original language",
+      "responses": [
+        "books.Add",
+        "books.Get",
+        "books.List"
+      ]
+    },
+    {
+      "level": "non-breaking",
+      "action": "removed",
+      "object": "field",
+      "model": "BookSearch",
+      "name": "oldField",
+      "old": "string",
+      "requests": [
+        "books.List"
+      ]
+    },
+    {
+      "level": "non-breaking",
+      "action": "added",
+      "object": "model",
+      "model": "Reader"
+    }
+  ]
+}
